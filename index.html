@@ -191,6 +191,22 @@
   }
   .intro + .intro { margin-top: 14px; font-size: var(--step-0); color: var(--ink-soft); }
 
+  .now {
+    margin: 28px 0 0;
+    padding: 2px 0 2px 16px;
+    border-left: 2px solid var(--accent);
+    font-size: var(--step-0);
+    color: var(--ink-soft);
+    max-width: 56ch;
+  }
+  .now .now-label {
+    display: block;
+    font-size: var(--step--1); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin-bottom: 3px;
+  }
+
   /* ---- Sections ---- */
   section { padding: 44px 0; border-top: 1px solid var(--rule); }
 
@@ -324,8 +340,8 @@
 
       <p class="intro">
         I write native code for Windows. For eleven years that mostly meant the
-        input stack — the path between a key press, a touchpad gesture or a
-        controller and the application that has to answer for it. It is code
+        input stack — the path between a key press, a gamepad stick or a text
+        composition and the application that has to answer for it. It is code
         where a one-in-ten-thousand failure is somebody's support call, and
         where the answer usually comes out of a trace rather than a log line.
       </p>
@@ -333,8 +349,18 @@
         Much of that was reliability and accessibility work: making text entry
         behave correctly for people using Narrator or another assistive
         technology, and chasing input bugs that only reproduce on someone
-        else's machine. I care about code that is still debuggable five years
-        after whoever wrote it has moved on.
+        else's machine. The platform was Windows, but the problem was always
+        correctness under conditions you don't control, and that part travels.
+        I care about code that is still debuggable five years after whoever
+        wrote it has moved on.
+      </p>
+
+      <!-- [EDIT] Keep this current, or delete it. A stale "Currently" is
+           worse than none — revisit it when you update the footer date. -->
+      <p class="now">
+        <span class="now-label">Currently</span>
+        Deepening Rust and Python, and picking up AWS. Eleven years on one
+        platform leaves gaps; these are the ones I am closing.
       </p>
     </header>
 
