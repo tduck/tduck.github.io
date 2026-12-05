@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  TYLER DUCKWORTH — personal site
+
+  Still to do, marked [EDIT] in the page:
+  1. Your email in the Contact section
+  2. The four dashed [EDIT] markers in Selected work — optional numbers
+
+  Delete every <span class="todo"> once you have filled it in.
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyler Duckworth</title>
+<meta name="description" content="Tyler Duckworth — software engineer in Salt Lake City. C++, Windows input and platform reliability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one editorial column, ~68ch, with a sticky section index
+     in the left gutter above 1040px. Rules and a single teal accent
+     carry the hierarchy; no cards except in Selected work. */
+  :root {
+    --bg:        #f6f8f8;
+    --surface:   #ffffff;
+    --ink:       #141d21;
+    --ink-soft:  #55656c;
+    --ink-faint: #85959c;
+    --rule:      #dbe3e3;
+    --accent:    #0c6a5f;
+    --accent-bg: #e6f1ef;
+
+    --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    --step--1: clamp(0.80rem, 0.78rem + 0.1vw, 0.85rem);
+    --step-0:  clamp(1.00rem, 0.97rem + 0.15vw, 1.08rem);
+    --step-1:  clamp(1.20rem, 1.14rem + 0.3vw, 1.35rem);
+    --step-2:  clamp(1.50rem, 1.38rem + 0.6vw, 1.85rem);
+    --step-3:  clamp(2.10rem, 1.75rem + 1.7vw, 3.20rem);
+
+    --measure: 68ch;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #0d1316;
+      --surface:   #141d21;
+      --ink:       #e4ecec;
+      --ink-soft:  #97a8ae;
+      --ink-faint: #6b7e85;
+      --rule:      #253137;
+      --accent:    #52c9b4;
+      --accent-bg: #15302c;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:        #0d1316;
+    --surface:   #141d21;
+    --ink:       #e4ecec;
+    --ink-soft:  #97a8ae;
+    --ink-faint: #6b7e85;
+    --rule:      #253137;
+    --accent:    #52c9b4;
+    --accent-bg: #15302c;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .skip {
+    position: absolute; left: -9999px;
+    background: var(--surface); color: var(--ink);
+    padding: 10px 14px; border: 1px solid var(--rule); z-index: 10;
+  }
+  .skip:focus { left: 16px; top: 16px; }
+
+  .shell {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(32px, 5vw, 72px) clamp(16px, 4vw, 40px) 64px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 56px;
+  }
+  @media (min-width: 1040px) {
+    .shell { grid-template-columns: 150px minmax(0, var(--measure)); }
+  }
+
+  /* ---- Sticky section index (left gutter, wide screens only) ---- */
+  .index {
+    display: none;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: clamp(32px, 5vw, 72px);
+    align-self: start;
+    font-size: var(--step--1);
+  }
+  @media (min-width: 1040px) { .index { display: block; } }
+  .index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .index a {
+    color: var(--ink-soft);
+    display: block;
+    padding-left: 12px;
+    border-left: 2px solid var(--rule);
+    letter-spacing: 0.02em;
+  }
+  .index a:hover { color: var(--accent); border-left-color: var(--accent); text-decoration: none; }
+
+  .main { grid-column: -2 / -1; min-width: 0; }
+
+  /* ---- Masthead ---- */
+  .masthead { padding-bottom: 36px; }
+
+  /* Availability pill — markup removed for now. To bring it back, paste this
+     as the first element inside <header class="masthead">:
+     <p class="status"><span class="dot" aria-hidden="true"></span>Open to new opportunities</p> */
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-bg); color: var(--accent);
+    font-size: var(--step--1); font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 5px 11px 5px 9px; border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .status .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+
+  .role {
+    font-size: var(--step-1);
+    color: var(--ink);
+    margin: 0 0 6px;
+    font-weight: 400;
+  }
+  .meta {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+
+  .intro {
+    margin: 28px 0 0;
+    font-size: var(--step-1);
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 58ch;
+  }
+  .intro + .intro { margin-top: 14px; font-size: var(--step-0); color: var(--ink-soft); }
+
+  /* ---- Sections ---- */
+  section { padding: 44px 0; border-top: 1px solid var(--rule); }
+
+  h2 {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin: 0 0 26px;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+  }
+
+  p { margin: 0 0 14px; max-width: var(--measure); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ---- Selected work ---- */
+  .work { display: grid; gap: 18px; }
+  @media (min-width: 620px) { .work { grid-template-columns: 1fr 1fr; } }
+
+  .project {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    padding: 22px 22px 20px;
+    display: flex; flex-direction: column;
+    min-width: 0;
+  }
+  .project .tagline { color: var(--ink-soft); font-size: var(--step--1); margin: 0 0 12px; }
+  .project p { font-size: var(--step-0); margin: 0 0 16px; }
+  .project .foot {
+    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center;
+    font-size: var(--step--1); color: var(--ink-faint);
+  }
+  .tag {
+    border: 1px solid var(--rule); border-radius: 3px;
+    padding: 2px 7px; color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Scaffolding — delete these spans as you fill them in */
+  .todo {
+    border: 1px dashed var(--accent); border-radius: 3px;
+    padding: 2px 7px; color: var(--accent);
+  }
+
+  /* ---- Experience ---- */
+  .roles { display: grid; gap: 0; }
+  .job {
+    display: grid; gap: 2px 24px;
+    grid-template-columns: 1fr;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .job:last-child { border-bottom: 0; padding-bottom: 0; }
+  .job:first-child { padding-top: 0; }
+  @media (min-width: 560px) {
+    .job { grid-template-columns: 7.5rem minmax(0, 1fr); }
+  }
+  .job .when {
+    font-size: var(--step--1); color: var(--ink-faint);
+    font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+    padding-top: 4px;
+  }
+  .job .what { min-width: 0; }
+  .job .title { font-weight: 600; margin: 0; }
+  .job .org { color: var(--ink-soft); margin: 0 0 6px; }
+  .job .note { color: var(--ink-soft); font-size: var(--step-0); margin: 0; }
+
+  /* ---- Capability lists ---- */
+  .skills { display: grid; gap: 22px; }
+  @media (min-width: 560px) { .skills { grid-template-columns: 1fr 1fr; } }
+  .skills h3 {
+    font-family: var(--font-body); font-size: var(--step-0);
+    font-weight: 600; margin: 0 0 8px;
+  }
+  .skills ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .skills li { color: var(--ink-soft); font-size: var(--step-0); }
+
+  /* ---- Contact ---- */
+  .contact-grid { display: grid; gap: 14px; margin-top: 4px; }
+  @media (min-width: 560px) { .contact-grid { grid-template-columns: repeat(3, 1fr); } }
+  .contact-grid div { min-width: 0; }
+  .contact-grid .label {
+    display: block; font-size: var(--step--1); color: var(--ink-faint);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px;
+  }
+  .contact-grid .value { word-break: break-word; font-weight: 500; }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+    display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <nav class="index" aria-label="Sections">
+    <ol>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Selected work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <div class="main" id="main">
+
+    <header class="masthead" id="about">
+      <h1>Tyler Duckworth</h1>
+
+      <p class="role">Software engineer. C++, Windows input and platform reliability.</p>
+
+      <p class="meta">Salt Lake City, UT &nbsp;·&nbsp; 11 years in systems software &nbsp;·&nbsp; Previously Microsoft</p>
+
+      <p class="intro">
+        I write native code for Windows. For eleven years that mostly meant the
+        input stack — the path between a key press, a touchpad gesture or a
+        controller and the application that has to answer for it. It is code
+        where a one-in-ten-thousand failure is somebody's support call, and
+        where the answer usually comes out of a trace rather than a log line.
+      </p>
+      <p class="intro">
+        Much of that was reliability and accessibility work: making text entry
+        behave correctly for people using Narrator or another assistive
+        technology, and chasing input bugs that only reproduce on someone
+        else's machine. I care about code that is still debuggable five years
+        after whoever wrote it has moved on.
+      </p>
+    </header>
+
+    <section id="work">
+      <h2>Selected work</h2>
+      <div class="work">
+
+        <article class="project">
+          <h3>Keyboard and text input reliability</h3>
+          <p class="tagline">Windows · Developer Experiences</p>
+          <p>
+            The input failures that are hardest to reproduce: dropped
+            keystrokes, modifier keys that stick, focus lost in the middle of
+            IME composition. Much of the work was building enough tracing to
+            see the bug at all, then fixing it without shifting timing for
+            everyone else.
+          </p>
+          <div class="foot">
+            <span class="tag">C++</span>
+            <span class="tag">TSF</span>
+            <span class="tag">ETW</span>
+            <span class="todo">[EDIT] your headline number</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>Accessible text input</h3>
+          <p class="tagline">Windows · accessibility</p>
+          <p>
+            Keyboard and text entry behavior for Narrator and third-party
+            assistive technology — correct UI Automation reporting across
+            composition, candidate selection and focus changes, which is where
+            input accessibility tends to break quietly.
+          </p>
+          <div class="foot">
+            <span class="tag">UI Automation</span>
+            <span class="tag">TSF</span>
+            <span class="todo">[EDIT] scope or impact</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>Gamepad input</h3>
+          <p class="tagline">Windows · handheld gaming devices</p>
+          <p>
+            Gamepad-to-cursor conversion, and gamepad navigation of the touch
+            keyboard, so a handheld gaming PC can be driven end to end with no
+            mouse or physical keyboard attached.
+          </p>
+          <div class="foot">
+            <span class="tag">HID</span>
+            <span class="tag">Raw Input</span>
+            <span class="tag">C++</span>
+            <span class="todo">[EDIT] what you owned</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>Dynamic Lighting</h3>
+          <p class="tagline">Windows 11 feature</p>
+          <p>
+            Dynamic Lighting lets Windows drive RGB peripherals natively
+            through the open HID LampArray standard, instead of a separate
+            vendor utility for every keyboard and mouse.
+          </p>
+          <div class="foot">
+            <span class="tag">HID LampArray</span>
+            <span class="tag">C++</span>
+            <span class="todo">[EDIT] your part in it</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="roles">
+
+        <div class="job">
+          <p class="when">2026 — now</p>
+          <div class="what">
+            <p class="title">Senior Software Engineer</p>
+            <p class="org">Everfox</p>
+            <p class="note">Native Windows engineering for high-assurance security products.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <p class="when">2015 — 2026</p>
+          <div class="what">
+            <p class="title">Software Engineer → Senior Software Engineer</p>
+            <p class="org">Microsoft</p>
+            <p class="note">Eleven years on Windows Developer Experiences, across the input stack.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <p class="when">2015</p>
+          <div class="what">
+            <p class="title">B.S. Computer Science</p>
+            <p class="org">Brigham Young University</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <h2>Capabilities</h2>
+      <div class="skills">
+        <!-- [EDIT] Cut anything you would not want to be interviewed on -->
+        <div>
+          <h3>Languages &amp; tooling</h3>
+          <ul>
+            <li>C++17 / C++20, C, C# — production</li>
+            <li>Python, Rust — working knowledge</li>
+            <li>MSVC, CMake, Visual Studio</li>
+            <li>WinDbg, ETW, Application Verifier</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Windows platform</h3>
+          <ul>
+            <li>Win32, COM, WinRT</li>
+            <li>HID and Raw Input</li>
+            <li>Text Services Framework, IMEs</li>
+            <li>UI Automation and accessibility</li>
+            <li>Input reliability and telemetry</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email is the best way to reach me. I answer within a day or two.</p>
+      <div class="contact-grid">
+        <!-- [EDIT] Your email address -->
+        <div>
+          <span class="label">Email</span>
+          <span class="value"><a href="mailto:you@example.com">you@example.com</a></span>
+        </div>
+        <div>
+          <span class="label">LinkedIn</span>
+          <span class="value"><a href="https://www.linkedin.com/in/tyduck/">/in/tyduck</a></span>
+        </div>
+        <div>
+          <span class="label">GitHub</span>
+          <span class="value"><a href="https://github.com/tduck">@tduck</a></span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Last updated December 2026</span>
+      <span>Built as a static page, hosted on GitHub Pages</span>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
